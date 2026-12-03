@@ -35,6 +35,16 @@
 
 > **支持当下主流 Agent Harness**：Claude Code、Codex CLI、Gemini CLI、Cursor、Windsurf、Trae、CodeBuddy、Qwen Code、iFlow CLI、Aider、OpenCode、WorkBuddy 等均可直接安装使用，创作流程中的书房会在写作阶段自动启动，无需手动打开。
 
+### 模型 API 接入示例（可选：OpenDesign Go）
+
+如果需要在 OpenAI 兼容的 Agent Harness（如 Codex CLI、OpenCode、Aider 等）中使用外部模型 API，可参考 [OpenDesign Go](https://go.open-design.ai/) 接入参数：
+
+- **Base URL**：`https://amr-link.open-design.ai/v1`
+- **推荐模型**：`deepseek-v4.1-flash`
+- **API Key 获取**：[OpenDesign Cloud Dashboard](https://open-design.ai/cloud/dashboard)（接口说明见[官方文档](https://open-design.ai/help/cloud-api/)）
+
+完整环境变量与各客户端配置片段见 [references/guides/opendesign-go-setup.md](references/guides/opendesign-go-setup.md)。
+
 ## 赞助商
 
 <p align="center">
@@ -160,6 +170,7 @@
 | `outline-template.md` | 大纲与设定词典模板 |
 | `character-template.md` | 人物档案模板 |
 | `chapter-template.md` | 章节文件模板 |
+| `opendesign-go-setup.md` | OpenDesign Go 模型 API 接入配置指南（可选） |
 
 ---
 
