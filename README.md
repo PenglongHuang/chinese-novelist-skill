@@ -3,6 +3,7 @@
 # chinese-novelist skill
 
 ### 让 AI 为你写一部完整的中文小说
+<a href="https://trendshift.io/repositories/177544?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-177544" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/177544" alt="PenglongHuang%2Fchinese-novelist-skill | Trendshift" width="250" height="55"/></a>
 
 [![Version](https://img.shields.io/badge/version-2.4.0-blue.svg)](https://github.com/PenglongHuang/chinese-novelist-skill/releases)
 [![Claude Code Skill](https://img.shields.io/badge/Claude_Code-Skill-blue)](https://claude.com/claude-code)
@@ -59,7 +60,12 @@
 
 ## ✍️ 使用过程
 
-<table>
+<p align="center">
+  <img src="assets/creation-flow-q.png" width="820" alt="创作流程：初始化 → 三层问答 → 规划确认 → 写作模式选择 → 全自动创作与校验修复 → 全稿完成；小说书房全程伴读"/>
+</p>
+
+
+<table align="center">
   <tr>
     <td align="center"><b>Phase 1 — 交互问答</b></td>
     <td align="center"><b>Phase 2 — 规划确认</b></td>
@@ -102,17 +108,6 @@
     <td><img src="assets/workbench-report.png" width="400"/></td>
   </tr>
 </table>
-
-
-## 创作流程
-
-<p align="center">
-  <img src="assets/creation-flow-q.png" width="820" alt="创作流程：初始化 → 三层问答 → 规划确认 → 写作模式选择 → 全自动创作与校验修复 → 全稿完成；小说书房全程伴读"/>
-</p>
-
-
-
-自动加载用户偏好，检测中断续写；三层问答后规划确认，随后全自动推进到完稿。各阶段细节见 [references/flows/](references/flows/)。
 
 ---
 
