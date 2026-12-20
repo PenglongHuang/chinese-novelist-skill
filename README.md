@@ -5,7 +5,7 @@
 ### 让 AI 为你写一部完整的中文小说
 <a href="https://trendshift.io/repositories/177544?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-177544" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/177544" alt="PenglongHuang%2Fchinese-novelist-skill | Trendshift" width="250" height="55"/></a>
 
-[![Version](https://img.shields.io/badge/version-2.4.0-blue.svg)](https://github.com/PenglongHuang/chinese-novelist-skill/releases)
+[![Version](https://img.shields.io/badge/version-2.5.0-blue.svg)](https://github.com/PenglongHuang/chinese-novelist-skill/releases)
 [![Claude Code Skill](https://img.shields.io/badge/Claude_Code-Skill-blue)](https://claude.com/claude-code)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -27,6 +27,7 @@
 - **检查与润色** - 逐章审读连贯性与表达，脚本检查字数，不达标时修复
 - **章节衔接** - 记录人物处境与事件后果，承接未解悬念
 - **小说书房** - 本地只读书房：黑白墨格界面浏览进度、正文与创作资料，随文件变化自动更新
+- **人工校补** - 书房只读、校补台可写：划词右键改写，每章首次整篇备份，逐条台账，随时回滚
 
 ## 🚀 快速开始
 
@@ -111,6 +112,24 @@
 
 ---
 
+## ✍️ 人工校补（校补台）
+
+机器写完的稿子，总有几句读着不顺手。书房只读，校补台可写：在正文里划选词句 → 右键或点浮出的「校补」 → 段下弹出输入框 → 改写 → 替换。改完书房自动刷新。
+
+```bash
+node scripts/patchwork/server.mjs --project "<小说项目目录>"   # 默认 http://127.0.0.1:5113/
+```
+
+三条硬规则，保证「改稿不可怕」：
+
+- **每章只在第一次校补前整篇备份一次**，之后改多少次都不再新增；备份在 `校补备份/第NNN章-标题/`
+- **每次替换留一条台账**（`校补记录/校补台账.json`），可单条回滚、撤销最近一次
+- **整篇恢复**回到那份原文备份，恢复前另存 `_恢复前/` 保护快照，且不计入备份
+
+校补台只监听 127.0.0.1，只写 `正文/`；正文仍是唯一事实源，备份与台账都属派生资料。旧版按内容哈希去重堆出的多余备份，用 `node scripts/patchwork/tidy-backups.mjs --project "<项目>"` 归档进 `_旧备份/`，不删文件。
+
+---
+
 ## 📂 输出样例
 
 ```
@@ -122,6 +141,8 @@
     ├── 02-写作计划.json                # 章节状态与字数记录
     ├── 03-文风基准.md                  # 文风指纹、基准段落、AI味负面清单
     ├── 99-章节摘要.md                  # 预建全章标题，每章收尾原位填写摘要
+    ├── 校补备份/                        # 每章第一次校补前的整篇原文（派生资料）
+    ├── 校补记录/校补台账.json           # 每次校补与回滚的记录（派生资料）
     ├── 第01章-最后一班列车.md
     ├── 第02章-消失的乘客.md
     └── ...
