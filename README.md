@@ -36,7 +36,9 @@
 
 > **支持当下主流 Agent Harness**：Claude Code、Codex CLI、Gemini CLI、Cursor、Windsurf、Trae、CodeBuddy、Qwen Code、iFlow CLI、Aider、OpenCode、WorkBuddy 等均可直接安装使用，创作流程中的书房会在写作阶段自动启动，无需手动打开。
 
-## 赞助商
+## ❤️ 赞助商 &nbsp;<sub>🙏 想出现在这里？邮件联系 **243031504@qq.com**（设旗舰位、标准位两档，价格与排期来函详谈）</sub>
+
+**旗舰赞助商**
 
 <p align="center">
   <a href="https://www.infistar.cc/register?aff=29SS8B9E&ref_source=link">
