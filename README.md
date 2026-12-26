@@ -36,25 +36,28 @@
 
 > **支持当下主流 Agent Harness**：Claude Code、Codex CLI、Gemini CLI、Cursor、Windsurf、Trae、CodeBuddy、Qwen Code、iFlow CLI、Aider、OpenCode、WorkBuddy 等均可直接安装使用，创作流程中的书房会在写作阶段自动启动，无需手动打开。
 
-## 赞助商
+## ❤️ 赞助商 &nbsp;<sub>🙏 想出现在这里？邮件联系 **243031504@qq.com**（旗舰位 / 标准位，来函详谈）</sub>
 
-<p align="center">
-  <a href="https://www.infistar.cc/register?aff=29SS8B9E&ref_source=link">
-    <img src="assets/infistar-banner.png" width="720" alt="Infistar.cc — 一站式全球大模型 API 服务平台"/>
-  </a>
-</p>
+**标准赞助位**
 
-**chinese-novelist-skill × [Infistar.cc](https://www.infistar.cc/register?aff=29SS8B9E&ref_source=link)**
+<table>
+<tr>
+<td width="25%">
+  <a href="https://www.infistar.cc/register?aff=29SS8B9E&ref_source=link"><img src="assets/sponsors/infistar-icon.png" alt="Infistar.cc 无限星河" width="100%"></a>
+</td>
+<td width="75%" valign="middle">
 
-用这个技能包写长篇的朋友都知道：动辄几十万字的大纲回溯、多代理并行出章，额度往往比灵感先耗尽。
+[Infistar.cc](https://www.infistar.cc/register?aff=29SS8B9E&ref_source=link)：一站式全球大模型 API 服务平台。用这个技能包写长篇的朋友都知道：动辄几十万字的大纲回溯、多代理并行出章，额度往往比灵感先耗尽。<br>
+**零配置接入**：无需修改代码，Claude Code / 客户端换上 Base URL 与 Key 即可开工。<br>
+**超低成本试错**：多模型价格极具优势。<br>
+**全模型任意切**：Claude、GPT、Gemini、DeepSeek 一个 Key 全搞定。<br>
+**国内顺畅使用**：RMB 直接结算，全模型支持验真防掺水。
 
-如果想放开手脚写长篇，推荐换上 Infistar：
+🎁 **读者福利**：通过[专属通道](https://www.infistar.cc/register?aff=29SS8B9E&ref_source=link)注册即送 $5 体验额度。
 
-- **零配置接入**：无需修改代码，Claude Code / 客户端只需换上 Base URL 与 Key 即可开工。
-- **超低成本试错**：多模型价格极具优势。整卷重构、换文风重写、多代理并行爆肝不再肉疼。
-- **全模型任意切**：Claude、GPT、Gemini、DeepSeek 一个 Key 全搞定，改个模型名就能对比打斗与感情戏表现。
-- **国内顺畅使用**：RMB 直接结算，全模型支持验真防掺水。
-- **专属福利**：通过[专属通道](https://www.infistar.cc/register?aff=29SS8B9E&ref_source=link)注册即送 $5 体验额度。建议领完拿同一份大纲让两个模型各试跑 3 章，感受文笔差异！
+</td>
+</tr>
+</table>
 
 ---
 
