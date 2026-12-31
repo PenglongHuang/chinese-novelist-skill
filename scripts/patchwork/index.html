@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>校补台 · 小说书房</title>
+<style>
+:root{
+  --bg:#f2ecdd;--surface:#faf6ea;--wash:#ece4cf;--line:#d8cdb2;
+  --ink:#33291c;--dim:#5f543d;--faint:#7a6d51;--seal:#8c2f22;--seal-soft:#9e4f3c;
+  --mark:#f6e7c8;--ok:#2f6b50;--bad:#a5392c;
+  --font-song:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  --font-kai:"Kaiti SC",KaiTi,STKaiti,"Songti SC",serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-kai);font-size:16px;line-height:1.8}
+button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:0;text-align:left}
+::selection{background:var(--mark)}
+:focus-visible{outline:2px solid var(--seal-soft);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* 侧栏 */
+.side{position:fixed;inset:0 auto 0 0;width:250px;display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--line)}
+.brand{padding:16px 16px 4px;font-size:1.05rem;letter-spacing:.14em}
+.brand small{display:block;font-family:var(--font-song);font-size:.62rem;letter-spacing:.22em;color:var(--faint);margin-top:2px}
+.book{padding:8px 16px 12px;border-bottom:1px solid var(--line);font-size:.8rem;color:var(--dim);line-height:1.5}
+.book b{display:block;color:var(--ink);font-size:.88rem;font-weight:normal}
+#chapters{flex:1;overflow:auto;list-style:none;margin:0;padding:8px 0 24px}
+#chapters li{padding:0 8px}
+#chapters button{width:100%;display:flex;gap:8px;align-items:baseline;padding:7px 8px;border-radius:6px;font-size:.86rem;color:var(--dim)}
+#chapters button:hover{background:var(--wash)}
+#chapters button[aria-current=true]{background:var(--wash);color:var(--ink)}
+#chapters .n{font-family:var(--font-song);font-variant-numeric:tabular-nums;color:var(--faint);font-size:.76rem;min-width:2.6em}
+#chapters .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chapters .rv{font-size:.7rem;color:var(--seal);font-family:var(--font-song)}
+.side-foot{padding:10px 16px 14px;border-top:1px solid var(--line);font-size:.72rem;color:var(--faint);line-height:1.6}
+
+/* 主区 */
+.main{margin-left:250px;padding:0 0 120px;min-height:100%}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:flex-end;gap:15px;padding:14px 40px 12px;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.top h1{margin:0;font-size:1.15rem;font-weight:normal;letter-spacing:.04em}
+.top .meta{margin:2px 0 0;font-size:.72rem;color:var(--faint);font-family:var(--font-song)}
+.top .grow{flex:1}
+.btn{font-family:var(--font-song);font-size:.78rem;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--dim);white-space:nowrap}
+.btn:hover{border-color:var(--seal-soft);color:var(--seal)}
+.btn.solid{background:var(--seal);border-color:var(--seal);color:#fdf9f0}
+.btn.solid:hover{background:var(--seal-soft);border-color:var(--seal-soft);color:#fdf9f0}
+.btn.ghost{border-color:transparent;background:transparent}
+
+#article{max-width:38em;margin:0 auto;padding:34px 24px 0;font-size:1.14rem;line-height:2.1;font-family:var(--font-kai)}
+#article .hd{margin:0 0 26px;font-size:1.05rem;letter-spacing:.06em;color:var(--faint);text-align:center;font-weight:normal}
+#article .para{margin:0 0 1.05em;text-indent:2em;cursor:text}
+#article .ch{white-space:pre-wrap}
+#article .mk{display:none}
+#article mark{background:var(--mark);color:inherit;padding:1px 0;border-radius:2px}
+
+/* 右键菜单 */
+.menu{position:fixed;z-index:60;min-width:132px;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(50,40,20,.18)}
+.menu button{display:block;width:100%;padding:7px 10px;border-radius:5px;font-size:.84rem;color:var(--ink);font-family:var(--font-song)}
+.menu button:hover{background:var(--wash)}
+.menu .sep{height:1px;margin:4px 6px;background:var(--line)}
+
+/* 行内校补卡 */
+.fix{margin:-.2em 0 1.5em;padding:14px 16px 12px;background:var(--surface);border:1px solid var(--seal-soft);border-left:3px solid var(--seal);border-radius:8px;font-family:var(--font-song);font-size:.84rem;line-height:1.75}
+.fix-head{display:flex;align-items:center;gap:8px;color:var(--seal);letter-spacing:.08em;margin-bottom:8px}
+.fix-head .tag{margin-left:auto;font-size:.7rem;color:var(--faint);letter-spacing:0}
+.fix-head .tag.ok{color:var(--ok)}
+.fix-old{margin:0 0 10px;padding:8px 10px;background:var(--wash);border-radius:5px;color:var(--dim);white-space:pre-wrap;word-break:break-word;max-height:7.4em;overflow:auto}
+.fix textarea{width:100%;min-height:5.6em;padding:9px 10px;border:1px solid var(--line);border-radius:5px;background:#fffdf7;color:var(--ink);font-family:var(--font-kai);font-size:.95rem;line-height:1.9;resize:vertical}
+.fix textarea:focus{outline:none;border-color:var(--seal-soft)}
+.fix-actions{display:flex;align-items:center;gap:8px;margin-top:10px}
+.fix-actions .grow{flex:1}
+.fix-hint{color:var(--bad);font-size:.72rem;margin:8px 0 0}
+
+/* 右侧记录 */
+.panel{position:fixed;inset:0 0 0 auto;width:330px;background:var(--surface);border-left:1px solid var(--line);overflow:auto;padding:16px 16px 40px;z-index:20}
+.panel h2{margin:0 0 4px;font-size:.82rem;font-weight:normal;letter-spacing:.12em;color:var(--dim);font-family:var(--font-song)}
+.panel section+section{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.panel .sub{font-size:.7rem;color:var(--faint);margin:0 0 10px;font-family:var(--font-song);line-height:1.6}
+.rev{padding:9px 10px;border:1px solid var(--line);border-radius:7px;margin-bottom:8px;background:var(--bg)}
+.rev .when{font-size:.68rem;color:var(--faint);font-family:var(--font-song);display:flex;gap:8px}
+.rev .when .undo{margin-left:auto;color:var(--seal)}
+.rev .diff{font-size:.8rem;line-height:1.65;margin-top:5px;word-break:break-word}
+.rev .diff del{color:var(--bad);text-decoration:line-through;opacity:.75}
+.rev .diff ins{color:var(--ok);text-decoration:none;background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.rev.done{opacity:.55}
+.rev.done .when .undo{color:var(--faint)}
+.empty-note{font-size:.76rem;color:var(--faint);font-family:var(--font-song);padding:6px 0}
+
+/* 选中后浮出的校补按钮 */
+.pill{position:fixed;z-index:55;padding:5px 12px;border-radius:999px;background:var(--seal);color:#fdf9f0;font-family:var(--font-song);font-size:.78rem;letter-spacing:.06em;box-shadow:0 6px 18px rgba(120,40,20,.28)}
+.pill::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;background:var(--seal);transform:rotate(45deg)}
+
+/* 提示 */
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:80;max-width:min(560px,86vw);padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--surface);font-size:.8rem;font-family:var(--font-song);box-shadow:0 8px 24px rgba(40,30,10,.25)}
+.toast.bad{background:var(--bad)}
+
+@media(max-width:1180px){.panel{width:300px}}
+@media(max-width:980px){
+  .side{position:static;width:auto;flex-direction:row;align-items:center;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}
+  .brand,.book{padding:10px 14px;border:0}
+  .book{display:none}
+  #chapters{display:flex;overflow-x:auto;padding:6px;flex:1 0 100%;border-top:1px solid var(--line)}
+  #chapters li{padding:0 2px}
+  #chapters .n{min-width:0}
+  .side-foot{display:none}
+  .main{margin-left:0}
+  .top{padding:10px 16px;flex-wrap:wrap;align-items:center}
+  .top h1{font-size:1.02rem}
+  .top .btn{font-size:.74rem;padding:5px 10px}
+  #article{padding:22px 16px 0;font-size:1.05rem}
+  .panel{inset:auto 0 0 0;width:auto;max-height:60vh;border-left:0;border-top:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<aside class="side">
+  <div class="brand">校补台<small>PROOFREADING DESK</small></div>
+  <div class="book"><b>《诡异降临：我是全场唯一会调查的人》</b><span id="proj-path">正在读取…</span></div>
+  <ol id="chapters"></ol>
+  <div class="side-foot">选中正文里的字句 → 右键 → 校补<br>每章只在第一次校补时备份 1 次原文</div>
+</aside>
+
+<main class="main">
+  <header class="top">
+    <div>
+      <h1 id="title">选择一章</h1>
+      <p class="meta" id="meta"></p>
+    </div>
+    <span class="grow"></span>
+    <button class="btn" id="undo">撤销最近一次</button>
+    <button class="btn" id="toggle-panel" aria-expanded="false">校补记录 0</button>
+  </header>
+  <article id="article"></article>
+</main>
+
+<aside class="panel" id="panel" hidden>
+  <section>
+    <h2>本章校补记录</h2>
+    <p class="sub" id="rev-sub">每次替换都会留一条，可单条回滚。</p>
+    <div id="rev-list"></div>
+  </section>
+  <section>
+    <h2>原文备份</h2>
+    <p class="sub">每章只在第一次校补前存一份原文，之后无论怎么改都不再新增；整篇恢复前会另存一份保护性快照（不进这份清单）。</p>
+    <div id="bk-list"></div>
+  </section>
+</aside>
+
+<div class="menu" id="menu" hidden>
+  <button data-act="fix">校补…</button>
+  <button data-act="copy">复制</button>
+  <div class="sep"></div>
+  <button data-act="cancel">取消</button>
+</div>
+<button class="pill" id="pill" hidden>校补</button>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ===================== 小工具 ===================== */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let toastTimer = 0;
+function toast(text, bad = false) {
+  const el = $('#toast');
+  el.textContent = text;
+  el.classList.toggle('bad', bad);
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, bad ? 4200 : 2400);
+}
+async function api(url, body) {
+  const res = await fetch(url, body === undefined ? {} : {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => ({ error: '返回内容无法解析' }));
+  if (!res.ok) throw new Error(data.error || '请求失败');
+  return data;
+}
+
+/* ===================== 核心：源码分块（纯函数） ===================== */
+function buildBlocks(text) {
+  const blocks = [];
+  let lineStart = 0;
+  for (const raw of text.split('\n')) {
+    const start = lineStart;
+    lineStart += raw.length + 1;
+    if (/^\s*$/.test(raw)) continue;
+    const heading = raw.match(/^(#{1,6})\s+/);
+    const block = { level: heading ? heading[1].length : 0, chars: [] };
+    blocks.push(block);
+    let cursor = 0;
+    if (heading) {
+      for (; cursor < heading[0].length; cursor++) block.chars.push({ ch: raw[cursor], i: start + cursor, mk: true });
+    }
+    let bold = false;
+    for (; cursor < raw.length; cursor++) {
+      if (raw.startsWith('**', cursor)) {
+        block.chars.push({ ch: '*', i: start + cursor, mk: true });
+        block.chars.push({ ch: '*', i: start + cursor + 1, mk: true });
+        bold = !bold;
+        cursor += 1;
+        continue;
+      }
+      block.chars.push({ ch: raw[cursor], i: start + cursor, mk: false, bold });
+    }
+  }
+  return blocks;
+}
+
+function blocksHtml(blocks) {
+  return blocks.map((block) => {
+    const tag = block.level ? `h${Math.min(block.level, 3)}` : 'p';
+    const cls = block.level ? 'hd' : 'para';
+    const inner = block.chars.map((c) => (c.mk
+      ? `<span class="mk" data-i="${c.i}"></span>`
+      : `<span class="ch${c.bold ? ' bold' : ''}" data-i="${c.i}">${esc(c.ch)}</span>`)).join('');
+    return `<${tag} class="${cls}">${inner}</${tag}>`;
+  }).join('');
+}
+/* ===================== 核心：分块结束 ===================== */
+
+/* ===================== 状态 ===================== */
+const state = { chapters: [], chapter: null, revisions: [], backups: [], selection: null, pillPick: null, panelOpen: false };
+
+function renderList() {
+  $('#chapters').innerHTML = state.chapters.map((c) => `
+    <li><button data-n="${c.n}" aria-current="${state.chapter && state.chapter.n === c.n}">
+      <span class="n">${String(c.n).padStart(3, '0')}</span>
+      <span class="t">${esc(c.title)}</span>
+      ${c.revisions ? `<span class="rv">${c.revisions}</span>` : ''}
+    </button></li>`).join('');
+}
+
+function renderMeta() {
+  const c = state.chapter;
+  if (!c) { $('#title').textContent = '选择一章'; $('#meta').textContent = ''; $('#article').innerHTML = ''; return; }
+  $('#title').textContent = `第${c.n}章 · ${c.title}`;
+  const chars = (c.text.match(/[\u4e00-\u9fa5]/g) || []).length;
+  $('#meta').textContent = `${c.file} · ${chars} 字（汉字）· 校补 ${state.revisions.filter((r) => !r.rolledBackAt).length} 次 · 备份 ${state.backups.length} 份`;
+  $('#toggle-panel').textContent = `校补记录 ${state.revisions.filter((r) => !r.rolledBackAt).length}`;
+  document.title = `第${c.n}章 ${c.title} · 校补台`;
+}
+
+function renderArticle(highlight) {
+  const html = blocksHtml(buildBlocks(state.chapter.text));
+  $('#article').innerHTML = html;
+  if (highlight) {
+    const spans = [...document.querySelectorAll('#article span.ch')];
+    for (const span of spans) {
+      const i = Number(span.dataset.i);
+      if (i >= highlight.start && i < highlight.end) {
+        const mark = document.createElement('mark');
+        mark.appendChild(span.cloneNode(true));
+        span.replaceWith(mark);
+      }
+    }
+  }
+  renderMeta();
+}
+
+function renderPanel() {
+  const list = $('#rev-list');
+  const live = state.revisions;
+  list.innerHTML = live.length ? live.map((r) => {
+    const time = new Date(r.at).toLocaleString('zh-CN', { hour12: false });
+    const short = (s) => (s.length > 90 ? `${s.slice(0, 90)}…` : s);
+    return `<div class="rev${r.rolledBackAt ? ' done' : ''}">
+      <div class="when"><span>${time}</span><span>${r.old.length}→${r.new.length} 字</span>
+        ${r.rolledBackAt ? '<span class="undo">已回滚</span>' : `<button class="undo" data-rollback="${r.id}">回滚</button>`}
+      </div>
+      <div class="diff"><del>${esc(short(r.old)) || '（空）'}</del><br><ins>${esc(short(r.new)) || '（空）'}</ins></div>
+    </div>`;
+  }).join('') : '<p class="empty-note">这一章还没有校补。</p>';
+
+  const bks = $('#bk-list');
+  bks.innerHTML = state.backups.length ? state.backups.map((b, index) => {
+    const time = new Date(b.at).toLocaleString('zh-CN', { hour12: false });
+    return `<div class="rev">
+      <div class="when"><span>${time}</span><span>${b.reason || '备份'}</span>
+        <button class="undo" data-restore="${b.id}">恢复</button></div>
+      <div class="diff">第 ${state.backups.length - index} 份 · ${b.chars} 字符 · ${esc(b.file.split('/').pop())}</div>
+    </div>`;
+  }).join('') : '<p class="empty-note">还没有备份，第一次校补时会自动建立。</p>';
+  $('#rev-sub').textContent = `共 ${live.length} 条；回滚只还原本条改动，不清除记录。`;
+}
+
+/* ===================== 选中 → 校补 ===================== */
+function currentSelection() {
+  const sel = window.getSelection();
+  if (!sel || !sel.rangeCount || sel.isCollapsed) return null;
+  const range = sel.getRangeAt(0);
+  const article = $('#article');
+  if (!article.contains(range.commonAncestorContainer)) return null;
+  let start = -1;
+  let end = -1;
+  for (const span of article.querySelectorAll('span.ch')) {
+    if (!range.intersectsNode(span)) continue;
+    const i = Number(span.dataset.i);
+    if (start < 0 || i < start) start = i;
+    if (i > end) end = i;
+  }
+  if (start < 0) return null;
+  const text = state.chapter.text.slice(start, end + 1);
+  // 跨段会连段落分隔一起替换，划选范围限制在同一段内
+  if (/[\r\n]/.test(text)) return { error: '一次只校补同一段里的文字' };
+  return { start, end: end + 1, text };
+}
+
+function hideMenu() { $('#menu').hidden = true; }
+
+/* 选中就浮出一个「校补」小按钮：右键之外的第二条入口，窄屏/触屏也够得着 */
+const pill = $('#pill');
+function hidePill() { pill.hidden = true; state.pillPick = null; }
+function showPill(rect) {
+  pill.hidden = false;
+  const width = 62;
+  const left = Math.min(Math.max(8, rect.left + rect.width / 2 - width / 2), innerWidth - width - 8);
+  pill.style.left = `${left}px`;
+  pill.style.top = `${Math.min(Math.max(8, rect.bottom + 12), innerHeight - 46)}px`;
+}
+/* 选区矩形：优先 Range 自身（含换行跨行更准），拿不到就退回起点的元素 */
+function selectionRect(range) {
+  if (typeof range.getBoundingClientRect === 'function') {
+    const rect = range.getBoundingClientRect();
+    if (rect && (rect.width || rect.height)) return rect;
+  }
+  const node = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
+  const rect = node && node.getBoundingClientRect ? node.getBoundingClientRect() : null;
+  if (rect && (rect.width || rect.height)) return rect;
+  return { left: 12, top: 12, bottom: 36, width: 0, height: 0 };
+}
+function offerFix() {
+  if (!$('#menu').hidden) return hidePill();
+  if (!state.chapter) return hidePill();
+  const picked = currentSelection();
+  const selection = window.getSelection();
+  if (!picked || picked.error || !selection || !selection.rangeCount) return hidePill();
+  state.pillPick = picked;
+  showPill(selectionRect(selection.getRangeAt(0)));
+}
+document.addEventListener('mouseup', () => setTimeout(offerFix, 10));
+document.addEventListener('touchend', () => setTimeout(offerFix, 60));
+window.addEventListener('scroll', hidePill, { passive: true });
+window.addEventListener('resize', hidePill);
+pill.addEventListener('mousedown', (event) => event.preventDefault());
+pill.addEventListener('click', (event) => {
+  event.stopPropagation();
+  const picked = state.pillPick;
+  hidePill();
+  hideMenu();
+  if (picked) openEditor(picked);
+});
+
+document.addEventListener('contextmenu', (event) => {
+  if (!state.chapter) return;
+  if (!$('#article').contains(event.target)) return;
+  const picked = currentSelection();
+  if (!picked) { hideMenu(); return; }
+  if (picked.error) { event.preventDefault(); hideMenu(); toast(picked.error, true); return; }
+  event.preventDefault();
+  hidePill();
+  state.selection = picked;
+  const menu = $('#menu');
+  menu.hidden = false;
+  const width = 140;
+  const height = 116;
+  menu.style.left = `${Math.min(event.clientX, innerWidth - width - 8)}px`;
+  menu.style.top = `${Math.min(event.clientY, innerHeight - height - 8)}px`;
+});
+
+document.addEventListener('click', (event) => {
+  if (!$('#menu').hidden && !$('#menu').contains(event.target)) hideMenu();
+  if (!pill.contains(event.target)) hidePill();
+  const nav = event.target.closest('#chapters button');
+  if (nav) openChapter(Number(nav.dataset.n), { keepScroll: Number(nav.dataset.n) === (state.chapter && state.chapter.n) });
+  const act = event.target.closest('#menu button');
+  if (act) {
+    const kind = act.dataset.act;
+    hideMenu();
+    if (kind === 'fix' && state.selection) openEditor(state.selection);
+    if (kind === 'copy' && state.selection) navigator.clipboard?.writeText(state.selection.text);
+    if (kind === 'cancel') state.selection = null;
+  }
+  const rollback = event.target.closest('[data-rollback]');
+  if (rollback) doRollback(rollback.dataset.rollback);
+  const restore = event.target.closest('[data-restore]');
+  if (restore) doRestore(restore.dataset.restore);
+});
+
+/* 行内校补卡：插在选中文字所在段的下面 */
+function openEditor(picked) {
+  hidePill();
+  document.querySelectorAll('.fix').forEach((el) => el.remove());
+  const { start, end } = picked;
+  const first = document.querySelector(`#article span.ch[data-i="${start}"]`);
+  const block = first ? first.closest('p,h1,h2,h3') : null;
+  const card = document.createElement('div');
+  card.className = 'fix';
+  card.innerHTML = `
+    <div class="fix-head"><span>校补</span><span class="tag" data-tag>正在备份原文…</span></div>
+    <blockquote class="fix-old">${esc(picked.text)}</blockquote>
+    <textarea spellcheck="false"></textarea>
+    <div class="fix-actions">
+      <button class="btn solid" data-do>替换</button>
+      <button class="btn ghost" data-cancel>取消</button>
+      <span class="grow"></span>
+      <span class="fix-hint" data-hint hidden></span>
+    </div>`;
+  if (block) block.after(card); else $('#article').prepend(card);
+  const textarea = card.querySelector('textarea');
+  textarea.value = picked.text;
+  textarea.focus();
+  textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+  card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+
+  api('/api/begin', { n: state.chapter.n }).then((res) => {
+    const tag = card.querySelector('[data-tag]');
+    tag.textContent = res.created ? '原文已备份（本章首次）' : '本章原文此前已备份，不再重复';
+    tag.classList.add('ok');
+  }).catch((error) => {
+    card.querySelector('[data-tag]').textContent = `备份失败：${error.message}`;
+  });
+
+  const hint = card.querySelector('[data-hint]');
+  card.querySelector('[data-cancel]').onclick = () => card.remove();
+  card.querySelector('[data-do]').onclick = async () => {
+    const value = textarea.value;
+    if (value === picked.text) { card.remove(); toast('文字没有变化，未写入'); return; }
+    hint.hidden = true;
+    card.querySelector('[data-do]').disabled = true;
+    try {
+      const res = await api('/api/replace', {
+        n: state.chapter.n,
+        start,
+        end,
+        expected: picked.text,
+        replacement: value,
+      });
+      card.remove();
+      /* 替换后回到刚改的那一处，不要跳回页首 */
+      await openChapter(state.chapter.n, { highlight: { start, end: start + value.length }, keepScroll: true });
+      toast(res.backupCreated ? '已替换，原文已备份' : '已替换');
+    } catch (error) {
+      hint.hidden = false;
+      hint.textContent = error.message;
+      card.querySelector('[data-do]').disabled = false;
+    }
+  };
+}
+
+async function openChapter(n, options) {
+  const opts = options || {};
+  const highlight = opts.highlight || null;
+  const keepScroll = opts.keepScroll === true;
+  const prevTop = window.scrollY;
+  const sameChapter = state.chapter && state.chapter.n === n;
+  try {
+    const data = await api(`/api/chapter?n=${n}`);
+    state.chapter = data;
+    state.revisions = data.revisions || [];
+    state.backups = data.backups || [];
+    renderList();
+    renderArticle(highlight);
+    renderPanel();
+    /* 优先级：刚改的那一处 > 原滚动位置 > 回到页首 */
+    requestAnimationFrame(() => {
+      const mark = highlight ? document.querySelector('#article mark') : null;
+      if (mark && typeof mark.scrollIntoView === 'function') { mark.scrollIntoView({ block: 'center' }); return; }
+      if (keepScroll && sameChapter) { window.scrollTo({ top: prevTop }); return; }
+      window.scrollTo({ top: 0 });
+    });
+  } catch (error) {
+    toast(error.message, true);
+  }
+}
+
+async function doRollback(id) {
+  if (!state.chapter) return;
+  try {
+    await api('/api/rollback', { n: state.chapter.n, id });
+    await openChapter(state.chapter.n, { keepScroll: true });
+    toast('已回滚这条校补');
+  } catch (error) { toast(error.message, true); }
+}
+
+async function doRestore(id) {
+  if (!state.chapter) return;
+  if (!confirm('用这份备份覆盖当前正文？当前正文会先被再备份一次。')) return;
+  try {
+    await api('/api/restore', { n: state.chapter.n, id });
+    await openChapter(state.chapter.n);
+    toast('已恢复到所选备份');
+  } catch (error) { toast(error.message, true); }
+}
+
+$('#toggle-panel').onclick = () => {
+  state.panelOpen = !state.panelOpen;
+  $('#panel').hidden = !state.panelOpen;
+  $('#toggle-panel').setAttribute('aria-expanded', String(state.panelOpen));
+};
+$('#undo').onclick = async () => {
+  if (!state.chapter) return;
+  try {
+    await api('/api/undo', { n: state.chapter.n });
+    await openChapter(state.chapter.n, { keepScroll: true });
+    toast('已撤销最近一次校补');
+  } catch (error) { toast(error.message, true); }
+};
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { hideMenu(); hidePill(); } });
+/* 点菜单时别让浏览器把选区清掉：否则 mouseup 时发现没有选区，看起来像「右键没反应」 */
+$('#menu').addEventListener('mousedown', (event) => event.preventDefault());
+
+(async () => {
+  try {
+    const data = await api('/api/chapters');
+    state.chapters = data.chapters;
+    $('#proj-path').textContent = data.project;
+    renderList();
+    if (state.chapters.length) await openChapter(state.chapters[0].n);
+  } catch (error) {
+    toast(`读取失败：${error.message}`, true);
+  }
+})();
+</script>
+</body>
+</html>
