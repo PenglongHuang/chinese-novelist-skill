@@ -172,10 +172,10 @@
 
 - [GitHub Discussions](https://github.com/PenglongHuang/chinese-novelist-skill/discussions) — 使用心得、作品分享、功能想法
 - [Issues](https://github.com/PenglongHuang/chinese-novelist-skill/issues) — 问题反馈与 bug 报告
-- **微信群**：扫码加入「chinese-novelist 官方吹水群」，交流使用心得、分享作品
+- **微信群**：扫码加入「chinese-novelist 官方吹水-2群」，交流使用心得、分享作品（1 群已满）
 
 <p align="center">
-  <img src="assets/wechat-group-qr.png" width="240" alt="chinese-novelist 官方吹水群二维码"/>
+  <img src="assets/wechat-group-qr.png" width="240" alt="chinese-novelist 官方吹水-2群二维码"/>
 </p>
 
 ## 赞助
